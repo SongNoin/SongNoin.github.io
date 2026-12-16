@@ -2992,6 +2992,7 @@ body.showingIntro #sheet { z-index: 20; }
 .touchOnly, #introPause.touchOnly { display: none; }
 .auxAction { border: 0; background: transparent; width: 100%; }
 #resignAction { text-align: left; }
+body.touchMode { --tool-offset: 137px; }
 body.touchMode .touchOnly { display: block; }
 .touchMode #fullBtn, .touchMode .quickKeys, .touchMode .keyguide { display: none; }
 .quickTouch { position: absolute; left: 5vw; bottom: var(--edge-b); margin: 0; color: #355f58; font-size: 13px; line-height: 1.45; }
@@ -3037,7 +3038,7 @@ body.touchMode .touchOnly { display: block; }
 #attackPad.aiming i::before { content: '▲'; display: block; color: #ffe197; font-size: 13px; }
 .touchMode #hud .pressed, .touchMode #hud .pressed i { filter: brightness(1.22); }
 .touchMode #hud .pressed:not(#movePad) { outline: 2px solid #ffe6a7; outline-offset: -3px; }
-.touchMode #cycleTool { right: var(--edge-r); bottom: calc(var(--edge-b) + 137px); height: 44px; padding: 0 8px; border-radius: 22px; font: 750 13px var(--ui); }
+.touchMode #cycleTool { right: var(--edge-r); bottom: calc(var(--edge-b) + var(--tool-offset)); height: 44px; padding: 0 8px; border-radius: 22px; font: 750 13px var(--ui); }
 .touchMode #hud .auxAction {
   display: flex; flex-direction: column; justify-content: center; gap: 2px; border-radius: 16px; height: 45px; width: 54px; padding: 2px;
   right: calc(var(--edge-r) + 85px);
@@ -3064,7 +3065,7 @@ body.touchMode .touchOnly { display: block; }
 .touchMode #trialBar { bottom: auto; top: calc(var(--edge-t) + 49px); }
 .touchMode #trialBar span { display: none; }
 .touchMode #trialExit { min-height: 44px; }
-.touchMode #badgeToast, body.touchMode[data-mode=play] #notice { pointer-events: none; bottom: calc(var(--edge-b) + 161px); font-size: 12px; }
+.touchMode #badgeToast, body.touchMode[data-mode=play] #notice { pointer-events: none; bottom: calc(var(--edge-b) + var(--tool-offset) + 44px + 8px); font-size: 12px; }
 .touchMode #bannerMsg { width: min(330px,88vw); }
 .touchMode #sheet, .touchMode .centered.overlay { padding: var(--edge-t) var(--edge-r) var(--edge-b) var(--edge-l); }
 .touchMode :is(.modal,.lessonbox,.document) { max-height: 100%; max-width: 100%; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; }
@@ -3088,13 +3089,12 @@ body.touchMode .touchOnly { display: block; }
 .touchMode .submitTrack { display: block; }
 @media (orientation: landscape) {
   .touchMode #movePad { bottom: var(--edge-b); }
-  .touchMode #cycleTool { bottom: calc(var(--edge-b) + 83px); }
+  body.touchMode { --tool-offset: 83px; }
   .touchMode #attackPad { bottom: var(--edge-b); }
   .touchMode #hud #dodgeAction { bottom: var(--edge-b); }
   .touchMode #hud #slamAction { bottom: calc(var(--edge-b) + 49px); }
   .touchMode #hud #resignAction { right: calc(var(--edge-r) + 146px); }
   .touchMode #hud .skillDeck { right: calc(var(--edge-r) + 225px); }
-  .touchMode #badgeToast, body.touchMode[data-mode=play] #notice { bottom: calc(var(--edge-b) + 103px); }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   .touchMode #titleScreen .titlecopy { padding: 53px 12px 43px var(--edge-l); width: 39%; }
