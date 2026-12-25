@@ -3388,6 +3388,8 @@ body.showingIntro #devMark { display:none; }
 .quickKeys svg, .mouseGuide svg { width:20px; height:20px; flex:none; }
 .quickKeys kbd { color:#ffe2ad; font-weight:850; }
 .quickKeys svg { color:#ffe2ad; }
+/* 옛 CSS는 @layer base 안에 있어, 거기 적힌 터치 숨김은 위의 display:flex를 이기지 못한다. 그래서 여기서 숨긴다. */
+.touchMode #titleScreen .quickKeys { display:none; }
 .mouseGuide { display:flex; flex-wrap:wrap; gap:6px 20px; margin:0 0 8px; font-size:14px; color:#1c1f1e; }
 .mouseGuide span { display:inline-flex; align-items:center; gap:6px; }
 
